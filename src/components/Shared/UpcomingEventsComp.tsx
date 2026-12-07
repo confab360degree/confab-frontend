@@ -18,71 +18,80 @@ const upcomingEventsList = [
       image: "/assets/images/upcomingEvent/ICETS2027.jpg",
       title: ""
     },
-    // {
-    //   image: "/assets/images/upcomingEvent/ICATS.jpg",
-    //   title: ""
-    // },
-    // {
-    //   image: "/assets/images/upcomingEvent/CIECI2026.jpg",
-    //   title: ""
-    // },
-  
-  // {
-  //     image: "/assets/images/upcomingEvent/AIVHI3.jpg",
-  //     title: ""
-  //   },
-  //   {
-  //     image: "/assets/images/upcomingEvent/AIVHI4.jpg",
-  //     title: ""
-  //   },
-  // {
-  //     image: "/assets/images/upcomingEvent/AIVHI5.jpg",
-  //     title: ""
-  //   },
-  // {
-  //     image: "/assets/images/upcomingEvent/AIVHI6.jpg",
-  //     title: ""
-  //   },
-  // {
-  //     image: "/assets/images/upcomingEvent/AIVHI7.jpg",
-  //     title: ""
-  //   },
-   
-  //    {
-  //     image: "/assets/images/upcomingEvent/AIBT1.jpg",
-  //     title: ""
-  //   },
-  //   {
-      
-  //     image: "/assets/images/upcomingEvent/AIBT2.jpg",
-  //     title: ""
-  //   },
-  //   {
-      
-  //     image: "/assets/images/upcomingEvent/AIBT3.jpg",
-  //     title: ""
-  //   },
-  //   {
-      
-  //     image: "/assets/images/upcomingEvent/AIBT4.jpg",
-  //     title: ""
-  //   },
-  //   {
-  //     image: "/assets/images/upcomingEvent/AIBT5.jpg",
-  //     title: ""
-  //   },
-  //   {
-  //     image: "/assets/images/upcomingEvent/AIBT6.jpg",
-  //     title: ""
-  //   },
-  //   {
-  //     image: "/assets/images/upcomingEvent/AIBT7.jpg",
-  //     title: ""
-  //   },
-  //   {
-  //     image: "/assets/images/upcomingEvent/AIBT8.jpg",
-  //     title: ""
-  //   },
+    {
+  image: "/assets/images/newsletter/1.webp",
+  title: ""
+},
+{
+  image: "/assets/images/newsletter/2.webp",
+  title: ""
+},
+{
+  image: "/assets/images/newsletter/3.webp",
+  title: ""
+},
+{
+  image: "/assets/images/newsletter/4.webp",
+  title: ""
+},
+{
+  image: "/assets/images/newsletter/5.webp",
+  title: ""
+},
+{
+  image: "/assets/images/newsletter/6.webp",
+  title: ""
+},
+{
+  image: "/assets/images/newsletter/7.webp",
+  title: ""
+},
+{
+  image: "/assets/images/newsletter/8.webp",
+  title: ""
+},
+{
+  image: "/assets/images/newsletter/9.webp",
+  title: ""
+},
+{
+  image: "/assets/images/newsletter/10.webp",
+  title: ""
+},
+{
+  image: "/assets/images/newsletter/11.webp",
+  title: ""
+},
+{
+  image: "/assets/images/newsletter/12.webp",
+  title: ""
+},
+{
+  image: "/assets/images/newsletter/13.webp",
+  title: ""
+},
+{
+  image: "/assets/images/newsletter/14.webp",
+  title: ""
+},
+{
+  image: "/assets/images/newsletter/15.webp",
+  title: ""
+},
+{
+  image: "/assets/images/newsletter/16.webp",
+  title: ""
+},
+{
+  image: "/assets/images/newsletter/17.webp",
+  title: ""
+},
+{
+  image: "/assets/images/newsletter/18.webp",
+  title: ""
+},
+
+
 ]
 
   const carouselSettings = {
