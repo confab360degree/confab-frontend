@@ -1,22 +1,53 @@
+
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // eslint: {
-  //   // Warning: This allows production builds to successfully complete even if
-  //   // your project has ESLint errors.
-  //   ignoreDuringBuilds: true,
-  // },
+  experimental: {
+    turbopackPluginRuntimeStrategy: "childProcesses",
+  },
 
   images: {
-    domains: [
-      "sahyadale.com",
-      "amwoodo.com",
-      "silpakarman.com",
-      "bamboobootcamp.org",
-      "cdn.shopify.com",
-      "lh3.googleusercontent.com",
-      "www.kulturafilipino.com",
-      "meticulousbplans.com",
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "sahyadale.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "amwoodo.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "silpakarman.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "bamboobootcamp.org",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "cdn.shopify.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "lh3.googleusercontent.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "www.kulturafilipino.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "meticulousbplans.com",
+        pathname: "/**",
+      },
     ],
   },
 };
