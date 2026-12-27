@@ -195,7 +195,7 @@ renderQr($('#feeQrSlot'), d.links?.feeQr || d.links?.qr, 'Payment QR code');
         ? `<a href="${esc(safeUrl(`mailto:${c.abstracts}`, { allowMailto: true }))}">${esc(c.abstracts)}</a>`
         : '';
       contactEl.innerHTML =
-        `Questions: ${emailLink}${c.phones ? `, ${esc(c.phones)}` : ''}<br>` +
+        `Contact: ${emailLink}${c.phones ? `, ${esc(c.phones)}` : ''}<br>` +
         `Abstracts by email: ${absLink}`;
     }
 
