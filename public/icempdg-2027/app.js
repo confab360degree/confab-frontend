@@ -14,7 +14,7 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({
 
 const safeUrl = (u, { allowMailto = false } = {}) => {
   try {
-    const parsed = new URL(String(u || ''), location.href);
+    const parsed = new URL(String(u || ''), document.baseURI);
     if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.href;
     if (allowMailto && parsed.protocol === 'mailto:') return parsed.href;
   } catch {}
