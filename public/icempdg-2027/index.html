@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICEMPDG-AI 2027 | London, 20–21 March</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <b>ICEMPDG-AI 2027</b>
+  <a href="#about">About</a>
+  <a href="#themes">Themes</a>
+  <a href="#speakers">Speakers</a>
+  <a href="#committee">Committee</a>
+  <a href="#organising">Organising Committee</a>
+  <a href="#fees">Fees</a>
+  <a href="#submit">Register</a>
+</nav>
+<header>
+  <div class="logo-row" id="logos"></div>
+  <p>International Conference on</p>
+  <h1 id="title">ICEMPDG-AI 2027</h1>
+  <p id="theme"></p>
+  <p id="venue"></p>
+  <div id="countdown"></div>
+  <p id="when">Loading conference details…</p>
+  <a class="btn" href="#submit">Register</a>
+  <a class="btn ghost" data-link="abstract" href="mailto:academics@confabco.in?subject=ICEMPDG-AI%202027%20Abstract%20Submission">Email your abstract</a>
+  <p id="organisers"></p>
+</header>
+<main>
+  <section><ul class="stats" id="stats"></ul></section>
+  <section><h2>Key dates</h2><ul class="grid" id="dateList"></ul></section>
+  <section id="about">
+    <h2>About the conference</h2>
+    <p id="aboutText"></p>
+    <div class="grid" id="leaders"></div>
+  </section>
+  <section id="themes"><h2>Themes</h2><div id="themeList"></div></section>
+  <section id="speakers">
+    <h2>Keynote speakers</h2>
+    <div id="tabs" role="group" aria-label="Filter speakers">
+      <button type="button" data-g="all" class="on" aria-pressed="true">All</button>
+      <button type="button" data-g="academia" aria-pressed="false">Academia</button>
+      <button type="button" data-g="industry" aria-pressed="false">Industry</button>
+    </div>
+    
+    <div class="grid" id="speakerList"></div>
+  </section>
+  <section id="committee"><h2>Scientific committee</h2><ul class="cols" id="sci"></ul></section>
+  <section id="organising"><h2>Organising committee</h2><ul class="cols" id="org"></ul></section>
+
+  <section id="fees">
+    <h2>Registration fees</h2>
+    <div class="fee-pay-row">
+  <div class="fee-actions">
+    <a class="btn" data-link="pay">Pay by card</a>
+  </div>
+  <aside class="qr-box" aria-label="Registration fees QR code">
+    <h3>Scan to Pay</h3>
+    <div class="qr-frame" id="feeQrSlot">
+      <span>QR Code</span>
+    </div>
+  </aside>
+</div>
+  </section>
+
+  <section id="submit">
+    <h2>Register</h2>
+    <p>Paper presenters: email your 200-word abstract to <a href="mailto:academics@confabco.in">academics@confabco.in</a> by 5 January 2027.</p>
+    <div class="reg-actions">
+      <a class="btn" data-link="register">Click to register</a>
+      <a class="btn ghost" data-link="abstract" href="mailto:academics@confabco.in?subject=ICEMPDG-AI%202027%20Abstract%20Submission">Click to submit paper</a>
+    </div>
+    <aside class="qr-box" aria-label="Registration QR code">
+      <h3>Scan to Register</h3>
+      <div class="qr-frame" id="qrSlot">
+        <span>QR Code</span>
+      </div>
+    </aside>
+  </section>
+</main>
+<footer id="contact"></footer>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="app.js" defer></script>
+<script src="scroll.js" defer></script>
+</body>
+</html>
