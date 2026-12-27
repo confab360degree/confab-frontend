@@ -5,11 +5,18 @@ export const metadata = {
   title: 'ICEMPDG-AI 2027 | London, 20–21 March',
 };
 
-export default function IcempdgPage() {
+export default async function IcempdgPage() {
+  const htmlPath = path.join(process.cwd(), 'public', 'icempdg-2027', 'index.html');
+  let html = await fs.readFile(htmlPath, 'utf8');
+
+  if (!/<base\s/i.test(html)) {
+    html = html.replace('<head>', '<head>\n<base href="/icempdg-2027/">');
+  }
+
   return (
     <main style={{ width: '100%', minHeight: '100vh' }}>
       <iframe
-        src="/icempdg-2027/index.html"
+        srcDoc={html}
         title="ICEMPDG-AI 2027"
         style={{
           width: '100%',

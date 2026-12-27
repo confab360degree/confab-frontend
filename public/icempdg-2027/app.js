@@ -1,16 +1,7 @@
-const $ = s => document.querySelector(s);
-const fill = (id, list = [], fn) => {
-  const el = $(id);
-  if (!el) return;
-  el.innerHTML = (Array.isArray(list) ? list : []).map(fn).join('');
-};
-const DAY = 864e5;
-const endOf = d => Date.parse(`${d}T23:59:59+05:30`);
-let data, group = 'all', countdownTimer = null;
-
-const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({
-  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-}[c]));
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const slug = (s) => String(s).split(',')[0].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const initials = (s) => String(s).split(',')[0].replace(/\b(prof|dr|assoc|mr|ms|mrs)\.\s*/gi, '').trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
 
 const safeUrl = (u, { allowMailto = false } = {}) => {
   try {
@@ -21,218 +12,186 @@ const safeUrl = (u, { allowMailto = false } = {}) => {
   return '';
 };
 
-function slugify(name) {
-  return String(name || '')
-    .normalize('NFD')
-    .replace(/[^a-z ]/gi, '')
-    .trim()
-    .toLowerCase()
-    .replace(/\s+/g, '-');
+const renderImage = (src, alt, className = '') => {
+  const safe = safeUrl(src);
+  if (!safe) return '';
+  return `<img src="${esc(safe)}" alt="${esc(alt)}"${className ? ` class="${esc(className)}"` : ''} loading="lazy" onerror="this.remove()">`;
+};
+
+const renderBioLines = (bio) =>
+  String(bio || '')
+    .split(/[;]+/)
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => esc(part))
+    .join('<br>');
+
+const fmtDate = (d) => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const endOf = (d) => new Date(d + 'T23:59:59+05:30');
+
+function renderQr(slotId, url, alt) {
+  const slot = $(slotId);
+  if (!slot) return;
+  const img = renderImage(url, alt);
+  if (img) slot.innerHTML = img;
 }
 
-function splitSpeaker(entry) {
-  const parts = String(entry || '').split(',').map(p => p.trim()).filter(Boolean);
-  return {
-    name: parts[0] || 'Speaker',
-    country: parts.slice(1).join(', ')
-  };
+function renderLeaders(leaders) {
+  const el = $('#leaders');
+  if (!el || !Array.isArray(leaders)) return;
+  el.innerHTML = leaders
+    .map(([role, name, bio, imgSrc]) => `
+      <article>
+        <i>${initials(name)}${renderImage(imgSrc, name)}</i>
+        <em>${esc(role)}</em>
+        <h3>${esc(name)}</h3>
+        <p>${renderBioLines(bio)}</p>
+      </article>
+    `)
+    .join('');
 }
 
-function getInitials(name) {
-  const cleaned = String(name || '')
-    .replace(/^(?:(?:Assoc|Prof|Dr|Mr|Ms)\.\s+)+/i, '')
-    .trim();
-  const words = cleaned.split(/\s+/).filter(Boolean);
-  return words.slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?';
+function renderLogos(logos) {
+  const el = $('#logos');
+  if (!el || !Array.isArray(logos)) return;
+  el.innerHTML = logos
+    .map(([src, label]) => renderImage(src, label))
+    .filter(Boolean)
+    .join('');
 }
 
-function renderAvatar(name, src, alt) {
-  const initials = esc(getInitials(name));
-  const safeSrc = safeUrl(src);
-  if (!safeSrc) return `<i>${initials}</i>`;
-  return `<i>${initials}<img src="${esc(safeSrc)}" alt="${esc(alt || name || 'Portrait')}" loading="lazy" onerror="this.remove()"></i>`;
+function renderFees(fees, included) {
+  const list = $('#feeList');
+  if (list && Array.isArray(fees)) {
+    list.innerHTML = fees
+      .map(([tier, amount, desc]) => `
+        <li>
+          <b>${esc(tier)}</b>
+          <em>£${esc(amount)}</em>
+          <span>${esc(desc)}</span>
+        </li>
+      `)
+      .join('');
+  }
+  const inc = $('#feeIncluded');
+  if (inc && included) inc.textContent = `Includes: ${included}`;
 }
 
-function speakers() {
-  if (!data) return;
-  const searchEl = $('#search');
-  const listEl = $('#speakerList');
-  if (!listEl) return;
-
-  const q = (searchEl?.value || '').trim().toLowerCase();
-  const groups = ['academia', 'industry'].filter(g => group === 'all' || g === group);
-  const list = groups
-    .flatMap(g => (Array.isArray(data[g]) ? data[g] : []).map(s => [s, g]))
-    .filter(([s]) => String(s).toLowerCase().includes(q));
-
-  fill('#speakerList', list, ([s, g]) => {
-    const { name, country } = splitSpeaker(s);
-    const slug = slugify(name);
-    const meta = [country, g].filter(Boolean).join(', ');
-    const src = slug ? `speakers/${slug}.jpg` : '';
-    return `<article>${renderAvatar(name, src, name)}<h3>${esc(name)}</h3><p>${esc(meta)}</p></article>`;
-  });
-
-  if (!list.length) listEl.textContent = 'No speakers match. Try another name or country.';
-}
-
-function tick() {
+function renderCountdown(startIso) {
   const el = $('#countdown');
-  if (!el || !data?.start) return;
-  const startMs = Date.parse(data.start);
-  if (Number.isNaN(startMs)) return;
-
-  const ms = Math.max(0, startMs - Date.now());
-  fill('#countdown', [
-    ['days', ms / DAY],
-    ['hours', (ms / 36e5) % 24],
-    ['minutes', (ms / 6e4) % 60],
-    ['seconds', (ms / 1e3) % 60]
-  ], ([label, v]) => `<span><b>${Math.floor(v)}</b>${esc(label)}</span>`);
-}
-
-function status(d) {
-  const target = endOf(d);
-  if (Number.isNaN(target)) return '';
-  const n = Math.floor((target - Date.now()) / DAY);
-  return n < 0 ? 'Passed' : n === 0 ? 'Today' : n === 1 ? '1 day left' : `${n} days left`;
-}
-
-function formatDateUtc(x) {
-  const parsed = Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(x) ? `${x}T00:00:00Z` : x);
-  if (Number.isNaN(parsed)) return String(x);
-  return new Date(parsed).toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC'
-  });
+  if (!el || !startIso) return;
+  const target = new Date(startIso).getTime();
+  const tick = () => {
+    const diff = Math.max(0, target - Date.now());
+    const d = Math.floor(diff / 864e5);
+    const h = Math.floor((diff % 864e5) / 36e5);
+    const m = Math.floor((diff % 36e5) / 6e4);
+    const s = Math.floor((diff % 6e4) / 1e3);
+    el.innerHTML = [
+      ['Days', d],
+      ['Hours', h],
+      ['Minutes', m],
+      ['Seconds', s],
+    ].map(([label, val]) => `<span><b>${val}</b>${label}</span>`).join('');
+  };
+  tick();
+  setInterval(tick, 1000);
 }
 
 fetch('data.json')
-  .then(async r => {
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    return r.json();
-  })
-  .then(d => {
-    data = d;
-    for (const k of ['when', 'title', 'theme', 'venue', 'organisers']) {
-      const el = $('#' + k);
-      if (el && d[k] != null) el.textContent = d[k];
-    }
-    if ($('#aboutText')) $('#aboutText').textContent = d.about || '';
-    if ($('#included')) $('#included').textContent = 'Every category includes a ' + (d.included || '');
+  .then((r) => r.json())
+  .then((d) => {
+    $('#title').textContent = d.title;
+    $('#theme').textContent = d.theme;
+    $('#venue').textContent = d.venue;
+    $('#when').textContent = d.when;
+    //$('#organisers').textContent = `Organised by ${d.organisers}`;
+    $('#aboutText').textContent = d.about;
 
-const renderQr = (el, rawSrc, alt = 'Registration QR code') => {
-  if (!el || !rawSrc) return;
-  const src = safeUrl(rawSrc);
-  if (!src) return;
-  el.innerHTML = `<img src="${esc(src)}" alt="${esc(alt)}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'QR Code'}))">`;
-};
+    renderLogos(d.logos);
+    renderLeaders(d.leaders);
+    renderCountdown(d.start);
 
-renderQr($('#qrSlot'), d.links?.qr, 'Registration QR code');
-renderQr($('#feeQrSlot'), d.links?.feeQr || d.links?.qr, 'Payment QR code');
+    const allPeople = [...(d.academia || []), ...(d.industry || []), ...(d.committee || [])];
+    const countries = new Set(allPeople.map((p) => String(p).split(',').pop().trim()).filter(Boolean));
+    $('#stats').innerHTML = [
+      [(d.academia || []).length + (d.industry || []).length, 'Keynote speakers'],
+      [(d.committee || []).length, 'Scientific committee'],
+      [(d.themes || []).length, 'Conference tracks'],
+      [countries.size || 15, 'Countries represented'],
+    ].map(([n, l]) => `<li><b>${n}</b>${l}</li>`).join('');
 
+    $('#dateList').innerHTML = (d.dates || [])
+      .map(([label, date]) => {
+        const closed = Date.now() > endOf(date).getTime();
+        return `<li><b>${esc(label)}</b><em>${fmtDate(date)}</em>${closed ? '<small>Closed</small>' : ''}</li>`;
+      })
+      .join('');
 
+    $('#themeList').innerHTML = (d.themes || [])
+      .map(([t, desc], i) => `
+        <article style="--i:${i}">
+          <h3>${esc(t)}</h3>
+          <p>${esc(desc)}</p>
+        </article>
+      `)
+      .join('');
 
-    fill('#logos', d.logos, ([src, alt]) => {
-      const safeSrc = safeUrl(src);
-      return safeSrc
-        ? `<img src="${esc(safeSrc)}" alt="${esc(alt || 'Partner logo')}" loading="lazy" onerror="this.remove()">`
-        : '';
+    const groups = {
+      academia: (d.academia || []).map((name) => ({ name, role: 'Academia' })),
+      industry: (d.industry || []).map((name) => ({ name, role: 'Industry' })),
+    };
+
+    const drawSpeakers = (filter) => {
+      const list = filter === 'all' ? [...groups.academia, ...groups.industry] : groups[filter] || [];
+      $('#speakerList').innerHTML = list
+        .map(({ name, role }) => `
+          <article>
+            <i>${initials(name)}${renderImage(`speakers/${slug(name)}.jpg`, name)}</i>
+            <h3>${esc(name)}</h3>
+            <em>${esc(role)}</em>
+          </article>
+        `)
+        .join('');
+    };
+
+    drawSpeakers('all');
+
+    $('#tabs')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-g]');
+      if (!btn) return;
+      const g = btn.dataset.g;
+      document.querySelectorAll('#tabs button').forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      drawSpeakers(g);
     });
-    fill('#dateList', d.dates, ([label, x]) =>
-      `<li>${esc(label)}<b>${esc(formatDateUtc(x))}</b><em>${esc(status(x))}</em></li>`
-    );
 
-    fill('#leaders', d.leaders, item => {
-  const [role, name, post, img] = Array.isArray(item)
-    ? item
-    : [item?.role, item?.name, item?.post, item?.img];
-  const slug = slugify(name);
-  const src = img || (slug ? `leaders/${slug}.jpg` : '');
-  const formattedPost = esc(post || '').replace(/([,;])\s*/g, '$1<br>');
-  return `<article>${renderAvatar(name, src, name || role || 'Leader')}<em>${esc(role || '')}</em><h3>${esc(name || '')}</h3><p>${formattedPost}</p></article>`;
-});
+    $('#sci').innerHTML = (d.committee || []).map((n) => `<li>${esc(n)}</li>`).join('');
+    $('#org').innerHTML = (d.organising || []).map((n) => `<li>${esc(n)}</li>`).join('');
 
-    fill('#themeList', d.themes, ([t, points], i) =>
-      `<article style="--i:${Number(i) || 0}"><h3>${esc(t)}</h3><ul>${String(points || '').split('; ').filter(Boolean).map(p => `<li>${esc(p)}</li>`).join('')}</ul></article>`
-    );
-    fill('#sci', d.committee, x => `<li>${esc(x)}</li>`);
-    fill('#org', d.organising, x => `<li>${esc(x)}</li>`);
-    fill('#feeList', d.fees, ([name, price, what]) =>
-      `<article>${esc(name)}<h3>£${esc(price)}</h3><p>${esc(what)}</p></article>`
-    );
+    renderFees(d.fees, d.included);
 
-    document.querySelectorAll('[data-link]').forEach(a => {
+    const links = d.links || {};
+    document.querySelectorAll('[data-link]').forEach((a) => {
       const key = a.dataset.link;
-      const rawUrl = d.links?.[key] || (key === 'abstract' && d.contact?.abstracts ? `mailto:${d.contact.abstracts}` : '');
-      const url = safeUrl(rawUrl, { allowMailto: true });
-      if (url) {
-        Object.assign(a, {
-          href: url,
-          target: url.startsWith('mailto:') ? '_self' : '_blank',
-          rel: 'noopener'
-        });
-      }
+      const raw = links[key];
+      if (!raw) return;
+      const href = safeUrl(raw, { allowMailto: key === 'abstract' });
+      if (href) a.setAttribute('href', href);
     });
 
-    const qrSlot = $('#qrSlot');
-    if (qrSlot && d.links?.qr) {
-      const qrSrc = safeUrl(d.links.qr);
-      if (qrSrc) {
-        qrSlot.innerHTML = `<img src="${esc(qrSrc)}" alt="Registration QR code" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'QR Code'}))">`;
-      }
-    }
+    renderQr('#qrSlot', links.qr, 'Registration QR code');
+    renderQr('#feeQrSlot', links.feeQr, 'Fee payment QR code');
 
     const c = d.contact || {};
-    const contactEl = $('#contact');
-    if (contactEl) {
-      const emailLink = c.email
-        ? `<a href="${esc(safeUrl(`mailto:${c.email}`, { allowMailto: true }))}">${esc(c.email)}</a>`
-        : '';
-      const absLink = c.abstracts
-        ? `<a href="${esc(safeUrl(`mailto:${c.abstracts}`, { allowMailto: true }))}">${esc(c.abstracts)}</a>`
-        : '';
-      contactEl.innerHTML =
-        `Contact: ${emailLink}${c.phones ? `, ${esc(c.phones)}` : ''}<br>` +
-        `Abstracts by email: ${absLink}`;
-    }
-
-    const people = [...(d.academia || []), ...(d.industry || [])];
-    const countries = new Set(people.map(p => splitSpeaker(p).country).filter(Boolean));
-    const committeeCount = (d.committee || []).length + (d.organising || []).length;
-    fill('#stats', [
-      [people.length, 'keynote speakers'],
-      [countries.size, 'speaker countries'],
-      [(d.themes || []).length, 'conference themes'],
-      [committeeCount, 'committee members']
-    ], ([n, label]) => `<li data-count="${esc(n)}"><b>${esc(n)}</b>${esc(label)}</li>`);
-
-    speakers();
-    tick();
-    clearInterval(countdownTimer);
-    countdownTimer = setInterval(tick, 1000);
-  })
-  .catch(err => {
-    console.error('Failed to load conference data:', err);
-    const whenEl = $('#when');
-    if (whenEl) {
-      whenEl.textContent = `Conference details could not load (${err.message || 'invalid data.json'}).`;
-    }
+    $('#contact').innerHTML = `
+      <p>
+        Contact: <a href="mailto:${esc(c.email || '')}">${esc(c.email || '')}</a>
+        · Abstracts: <a href="mailto:${esc(c.abstracts || '')}">${esc(c.abstracts || '')}</a>
+        ${c.phones ? `· ${esc(c.phones)}` : ''}
+      </p>
+    `;
   });
-
-$('#tabs')?.addEventListener('click', e => {
-  const btn = e.target.closest('button[data-g]');
-  if (!btn) return;
-  group = btn.dataset.g;
-  document.querySelectorAll('#tabs button').forEach(b => {
-    const active = b === btn;
-    b.classList.toggle('on', active);
-    b.setAttribute('aria-pressed', String(active));
-  });
-  speakers();
-});
-
-$('#search')?.addEventListener('input', speakers);
-

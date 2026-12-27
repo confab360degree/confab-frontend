@@ -3,8 +3,8 @@
   "start": "2027-03-20T00:00:00Z",
   "title": "Emerging Markets, Political Economy, Digital Transformation & Global Governance in the AI Era",
   "theme": "Reimagining Global Futures: Emerging Markets, Geopolitical Realignments, Digital Disruption and Sustainable Governance in the Age of Artificial Intelligence",
-  "organisers": "Organisers: Rushford Business School, Confab 360 Degree (ISO 9001:2015 certified), STAR Scholars Network and UK India Bridge",
-  "venue": "Venue: London School of Economics and Political Science, London, United Kingdom",
+  "venue": "London School of Economics and Political Science, London, United Kingdom",
+  "organisers": "Rushford Business School, Confab 360 Degree (ISO 9001:2015 certified), STAR Scholars Network and UK India Bridge",
   "about": "An international, interdisciplinary platform for academics, researchers, policymakers, diplomats and industry leaders to examine how AI and digital transformation are reshaping the global economy, trade, geopolitics, institutions and public policy, with a focus on emerging economies and the UN Sustainable Development Goals.",
   "dates": [
     ["Abstract due (200 words)", "2027-01-05"],
@@ -12,7 +12,6 @@
     ["Conference begins", "2027-03-20"],
     ["Full paper due", "2027-04-30"]
   ],
- 
   "themes": [
     ["Emerging Economies, Global Political Economy and Economic Transformation", "Emerging markets and global economic order; Geopolitics, international trade and economic diplomacy; Foreign investment and global value chains; Financial globalisation and economic resilience; Inclusive growth and sustainable transformation"],
     ["Artificial Intelligence, Digital Economy and Global Economic Restructuring", "AI and economic transformation; Digital innovation and emerging technologies; Digital trade and global commerce; AI-driven business and industrial transformation; Digital governance, ethics and regulation"],
@@ -98,15 +97,13 @@
     "abstracts": "academics@confabco.in",
     "phones": "+91-9717688509, +91-7011560479"
   },
-
-"logos": [
-  ["/icempdg-2027/logo/logo1.jpg", "Rushford Business School"],
-  ["/icempdg-2027/logo/logo2.jpg", "Confab 360 Degree"],
-  ["/icempdg-2027/logo/logo3.jpg", "STAR Scholars Network"],
-  ["/icempdg-2027/logo/logo4.jpg", "UK India Bridge"]
-],
-
-"leaders": [
+  "logos": [
+    ["/icempdg-2027/logo/logo1.jpg", "Rushford Business School"],
+    ["/icempdg-2027/logo/logo2.jpg", "Confab 360 Degree"],
+    ["/icempdg-2027/logo/logo3.jpg", "STAR Scholars Network"],
+    ["/icempdg-2027/logo/logo4.jpg", "UK India Bridge"]
+  ],
+  "leaders": [
     [
       "Conference Patron",
       "Dr. Nishu Ayedee",
@@ -126,7 +123,4 @@
       "/icempdg-2027/leaders/anuj.jpg"
     ]
   ]
-
 }
-
-
