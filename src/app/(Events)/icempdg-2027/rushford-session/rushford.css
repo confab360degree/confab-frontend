@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Marcellus&display=swap');
+.rs{--red:#c8102e;--dark:#8b0a1f;--tint:#fdf1f3;--head:#8b0a1f;background:#fff;color:#222;font-size:17px;line-height:1.6;text-align:center}
+.rs img{max-width:100%;display:block;margin:auto}
+.rs p{margin:0 0 1rem}
+.rs .w{max-width:900px;margin:auto;padding:36px 20px}
+.rs .logos{background:#fff;padding:20px}
+.rs .logos img{width:680px}
+.rs header{background:var(--dark);color:#fff}
+.rs h1{font:400 clamp(3rem,6vw,4.4rem)/1.15 Marcellus,Georgia,serif;margin:0 0 16px}
+.rs h2{font:400 1.8rem/1.25 Marcellus,Georgia,serif;color:var(--head);margin:0 0 1rem}
+.rs .hero{width:100%;height:280px;object-fit:cover}
+.rs ul{list-style:none;padding:0;margin:0}
+.rs li{border-top:1px solid var(--red);padding:14px 0}
+.rs li b{display:block}
+.rs .box{background:var(--tint)}
+.rs #speakerList{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
+.rs #speakerList article{background:#fff;border:1px solid #c8102e33;border-radius:10px;padding:1rem}
+.rs #speakerList i{display:block;width:7rem;height:7rem;margin:auto;overflow:hidden;border-radius:50%}
+.rs #speakerList i img{width:100%;height:100%;object-fit:cover}
+.rs #speakerList h3{font:400 1.15rem/1.25 Marcellus,Georgia,serif;margin:.5rem 0 .2rem}
+.rs #speakerList p{margin:0;color:var(--head);font-weight:600}
+.rs footer{background:var(--red);color:#fff}
+.rs footer h2{color:#fff}
+.rs footer a{color:#fff}
+.rs .btn{display:inline-block;background:#fff;color:#8b0a1f;padding:12px 24px;border-radius:4px;font-weight:700;text-decoration:none}
+.rs .qr{width:150px;background:#fff;padding:8px;margin-bottom:1rem}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.rs .content .w,.rs footer .w{animation:rs-rise linear both;animation-timeline:view();animation-range:entry 0% entry 220px}}}
+@keyframes rs-rise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+
+/* Hero: full photo with see-through red overlay */
+.rs header{position:relative;min-height:90vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.rs header .hero{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 30%}
+.rs header::after{content:"";position:absolute;inset:0;background:rgba(139,10,31,.65)}
+.rs header .w{position:relative;z-index:1;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.rs header .btn{text-shadow:none}
+
+/* Conference name in the banner */
+.rs header h1 + p{
+  font-size:clamp(1.3rem,1.4vw,1rem);
+  font-weight:600;
+  line-height:1.4;
+}
+
+.rs .conf-link{
+  display:inline-block;
+  padding:12px 24px;
+  border-radius:4px;
+  background:var(--red);
+  color:#fff;
+  font-weight:700;
+  text-decoration:none;
+}
+.rs .conf-link:hover{background:var(--dark)}
